@@ -1,7 +1,19 @@
 @font-face {
     font-family: YuGothic;
-    src: url("/fonts/YuGothic.woff2");
+    src: local("Yu Gothic"), local("YuGothic"), url("/fonts/YuGothic-latin.woff2");
     font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: YuGothic;
+    src: local("Yu Gothic"), local("YuGothic"), url("/fonts/YuGothic-ja.woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+FF00-FFEF, U+4E00-9FAF, U+3400-4DBF;
 }
 
 p {
