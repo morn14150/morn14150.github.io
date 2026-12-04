@@ -1,6 +1,11 @@
 .gallery {
-    max-width: 800px;
-    max-width: 100%;
-    height: auto;
-    display: block;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
 }

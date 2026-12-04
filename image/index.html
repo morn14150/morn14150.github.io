@@ -7,19 +7,26 @@
   <link rel="icon" type="image/x-icon" href="/image/icon/favicon.ico">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/colour2.css">
-  <link rel="stylesheet" href="/css/skel.css">
   <link rel="stylesheet" href="/css/gallery.css">
 </head>
 <body>
 
 <h2><a href="/">Return</a></h2>
-<h5>Images n' stuff</h5>
+<h5>Images, GIFs n' stuff</h5>
 
 <hr>
 
-<h5>nothing rn lol</h5>
+<div id="gallery" class="gallery"></div>
 
-<img src="/image/skel.gif" class="skel">
+<script>
+  fetch("https://api.github.com/repos/morn14150/morn14150.github.io/contents/image/gif")
+    .then(r => r.json())
+    .then(files => {
+      document.getElementById("gallery").innerHTML = files
+        .map(f => `<img src="/image/gif/${f.name}" alt="${f.name}" loading="lazy">`)
+        .join("");
+    });
+</script>
 
 </body>
 </html>
