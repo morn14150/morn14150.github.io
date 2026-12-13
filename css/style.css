@@ -184,7 +184,6 @@ a:hover {
     display: grid;
     grid-template-columns: 240px 1fr;
     gap: 20px;
-    align-items: start;
     margin-bottom: 24px;
 }
 
@@ -266,6 +265,18 @@ a:hover {
     border-radius: 5px;
     background: #0a0020;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+}
+
+.right-col .social-logos a {
+    flex: 1;
 }
 
 /* Stack Box 2 above Box 3 on mobile */
