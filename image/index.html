@@ -15,8 +15,8 @@
 
 <div class="header-bar">
   <div class="header-intro">
-    <h5>Images, GIFs n' stuff</h5>
-    <h5>　</h5>
+    <h5>You can copy the image link and use it in Discord!</h5>
+    <input type="search" id="search" class="search-box" placeholder="Search GIFs..." autocomplete="off">
   </div>
 
   <nav class="nav-bar">
@@ -33,13 +33,27 @@
 <div id="gallery" class="gallery"></div>
 
 <script>
+  const gallery = document.getElementById("gallery");
+  const search = document.getElementById("search");
+
+  function filterGallery() {
+    const query = search.value.trim().toLowerCase();
+    gallery.querySelectorAll("img").forEach(img => {
+      const match = img.alt.toLowerCase().includes(query);
+      img.style.display = match ? "" : "none";
+    });
+  }
+
   fetch("https://api.github.com/repos/morn14150/morn14150.github.io/contents/image/gif")
     .then(r => r.json())
     .then(files => {
-      document.getElementById("gallery").innerHTML = files
-        .map(f => `<img src="/image/gif/${f.name}" alt="${f.name}" loading="lazy">`)
+      gallery.innerHTML = files
+        .map(f => `<img src="/image/gif/${f.name}" alt="${f.name}" title="${f.name}" loading="lazy">`)
         .join("");
+      filterGallery();
     });
+
+  search.addEventListener("input", filterGallery);
 </script>
 
 </body>
