@@ -16,6 +16,12 @@
     unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+FF00-FFEF, U+4E00-9FAF, U+3400-4DBF;
 }
 
+html {
+    margin-left: calc(100vw - 100%);
+    margin-right: 0;
+    color-scheme: dark;
+}
+
 p {
     margin-top: 1;
 }
@@ -39,16 +45,6 @@ a:hover {
     display: block;
     margin: 0 auto 20px auto;
     border-radius: 4px;
-}
-
-body {
-    background-image: radial-gradient(
-        circle at 50% 0%,
-        rgba(140, 128, 207, 0.22) 0%,
-        rgba(10, 8, 18, 0.9) 55%,
-        #030305 100%
-    );
-    background-attachment: fixed;
 }
 
 .platform-row {

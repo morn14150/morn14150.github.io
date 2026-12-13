@@ -1,6 +1,6 @@
 body {
     font-family: "Yu Gothic", "YuGothic", sans-serif;
-    background-color: #090034; /* alternate 150f24 */
+    background-color: #0e0028;
     color: #e0e0e0;
     line-height: 1.6;
     max-width: 800px;
@@ -13,4 +13,14 @@ hr {
     height: 5px;
     background: #8c80cf;
     margin: 40px 0;
+}
+
+body {
+    background-image: radial-gradient(
+        circle at 50% 0%,
+        rgba(140, 128, 207, 0.22) 0%,
+        rgba(10, 8, 18, 0.9) 60%,
+        #030305 100%
+    );
+    background-attachment: fixed;
 }
