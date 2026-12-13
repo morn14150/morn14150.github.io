@@ -13,6 +13,7 @@
 .search-box {
   flex: 1;
   max-width: 340px;
+  height: 25px;
   box-sizing: border-box;
   padding: 6px 12px;
   font-family: inherit;
