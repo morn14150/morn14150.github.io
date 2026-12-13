@@ -163,3 +163,123 @@ a:hover {
         align-items: flex-start;
     }
 }
+
+.social-logos a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 4px 10px;
+}
+
+.social-logos img {
+    height: 26px;
+    width: auto;
+    display: block;
+    mix-blend-mode: screen;
+}
+
+/* testing home album cover */
+.home-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.panel-box {
+    background: linear-gradient(
+        180deg,
+        rgba(40, 19, 92, 0.45) 0%,
+        rgba(14, 2, 41, 0.75) 100%
+    );
+    border: 1px solid #6b5cb0;
+    border-radius: 5px;
+    padding: 16px;
+    min-width: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.panel-title {
+    margin: 0 0 14px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #8c80cf;
+}
+
+/* Box 2: Square album cover */
+.cover-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #6b5cb0;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #0a0020;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.cover-frame:hover {
+    border-color: #00c1d6;
+    box-shadow: 0 0 10px rgba(0, 193, 214, 0.45);
+}
+
+.cover-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c80cf;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.track-info {
+    text-align: center;
+}
+
+.track-info a {
+    display: block;
+    line-height: 1;
+}
+
+.track-info small {
+    display: block;
+    margin-top: 4px;
+    color: #aba3d1;
+}
+
+/* Keep Box 3 rows spaced nicely inside the narrower column */
+.video-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid #6b5cb0;
+    border-radius: 5px;
+    background: #0a0020;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* Stack Box 2 above Box 3 on mobile */
+@media (max-width: 720px) {
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cover-frame {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    .right-panel .platform-right {
+        text-align: left;
+    }
+}
