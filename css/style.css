@@ -306,6 +306,39 @@ select.button option,
     flex: 1;
 }
 
+.checkout-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.checkout-row .nav-bar {
+    flex: 1;
+    min-width: 0;
+}
+
+.headhunterz {
+    display: block;
+    width: 200px;
+    flex-shrink: 0;
+    border: 2px solid #6b5cb0;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.headhunterz:hover {
+    border-color: #00c1d6;
+    box-shadow: 0 0 10px rgba(0, 193, 214, 0.45);
+}
+
+.headhunterz img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
 /* Mobile: stack latest release over youtube embed */
 @media (max-width: 720px) {
     .home-grid {
