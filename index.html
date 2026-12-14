@@ -7,8 +7,8 @@
   <link rel="icon" type="image/x-icon" href="/image/icon/favicon.ico">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/colour.css">
-  <link rel="stylesheet" href="/css/skel.css">
 </head>
+
 <body>
 
 <a href="/indexvi.html">
@@ -40,7 +40,6 @@
 
     <a href="https://www.newgrounds.com/audio/listen/1634835" class="cover-frame">
       <img src="/image/cover/albumcover.webp" alt="Descend">
-      <div class="cover-placeholder">COVER ART</div>
     </a>
 
     <div class="track-info">
@@ -87,7 +86,7 @@
       <a href="https://sinerack.newgrounds.com/" title="Newgrounds"><img src="/image/icon/newgrounds.webp" alt="Newgrounds"></a>
       <a href="https://www.youtube.com/@siner4ck" title="YouTube (currently inactive)"><img src="/image/icon/youtube.webp" alt="YouTube"></a>
       <a href="https://discord.com/users/627694922547462155" title="Discord (DMs only)"><img src="/image/icon/discord.webp" alt="Discord"></a>
-      <a href="mailto:sinerack@proton.me" title="Email"><img src="/image/icon/protonmail.webp" alt="Email"></a>
+      <a href="#" id="email-link" title="Email"><img src="/image/icon/protonmail.webp" alt="Email"></a>
       <a href="/moresocials/">other</a>
     </div>
   </div>
@@ -119,6 +118,22 @@
     </div>
   </section>
 </div>
+
+<script>
+  const emailLink = document.getElementById("email-link");
+  const getMail = () => "mailto:" + "sinerack" + "@" + "proton.me";
+
+  const revealMail = () => { emailLink.href = getMail(); };
+  emailLink.addEventListener("mouseenter", revealMail, { once: true });
+  emailLink.addEventListener("focus", revealMail, { once: true });
+  emailLink.addEventListener("click", (e) => {
+    if (emailLink.getAttribute("href") === "#") {
+      e.preventDefault();
+      emailLink.href = getMail();
+      window.location.href = emailLink.href;
+    }
+  });
+</script>
 
 </body>
 </html>
