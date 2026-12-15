@@ -56,9 +56,9 @@
       </div>
     </aside>
 
-    <div class="panel-box visit-box" title="Visits in the last 30 days">
-      <span class="counter-label">月次訪問</span>
-      <span class="counter-digits" id="visit-count">------</span>
+    <div class="panel-box visit-box">
+      <span class="counter-label">総リリース数</span>
+      <span class="counter-digits" id="release-count">010</span>
     </div>
   </div>
 
@@ -95,8 +95,8 @@
   <aside class="panel-box">
     <h3 class="panel-title" style="text-align: center;">今聴いているのは</h3>
 
-    <a href="https://www.youtube.com/watch?v=FmZDxTs2vHs" class="cover-frame">
-      <img src="/image/cover/albumcover2.webp" alt="Adaro - No Time To Sleep">
+    <a id="listening-link" class="cover-frame">
+      <img src="/image/cover/albumcover2.webp">
     </a>
   </aside>
 
@@ -132,20 +132,7 @@
   });
 </script>
 
-<script data-goatcounter="https://sinerack.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-
-<script>
-  const start = new Date().toISOString().slice(0, 8) + "01";
-  fetch(`https://sinerack.goatcounter.com/counter/TOTAL.json?start=${start}`)
-    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-    .then(data => {
-      const digits = data.count.replace(/\D/g, "").padStart(6, "0");
-      document.getElementById("visit-count").textContent = digits;
-    })
-    .catch(() => {
-      document.getElementById("visit-count").textContent = "------";
-    });
-</script>
+<script src="/js/home.js"></script>
 
 </body>
 </html>
