@@ -33,37 +33,34 @@
 
 <div class="home-grid">
 
-  <!-- latest release -->
-  <aside class="panel-box latest-release">
-    <h3 class="panel-title" style="text-align: center;">Meest recente release</h3>
+    <!-- latest release + visit counter -->
+  <div class="left-col">
+    <aside class="panel-box latest-release">
+      <h3 class="panel-title" style="text-align: center;">Meest recente release</h3>
 
-    <a href="https://www.newgrounds.com/audio/listen/1634835" class="cover-frame">
-      <img src="/image/cover/albumcover.webp" alt="Descend">
-    </a>
+      <a href="https://www.newgrounds.com/audio/listen/1634835" class="cover-frame">
+        <img src="/image/cover/albumcover.webp" alt="Descend">
+      </a>
 
-    <div class="track-info">
-      <h4>Descend EP</h4>
-      <div class="platform-row">
-      <div class="platform-left">
-        <h5>1. </h5>
+      <div class="track-info">
+        <h4>Descend EP</h4>
+        <div class="platform-row">
+          <div class="platform-left"><h5>1.</h5></div>
+          <div class="platform-right"><p><a href="https://www.newgrounds.com/audio/listen/1634835">Original Mix</a></p></div>
+        </div>
+
+        <div class="platform-row">
+          <div class="platform-left"><h5>2.</h5></div>
+          <div class="platform-right"><p><a href="https://www.newgrounds.com/audio/listen/1637890">HARMONICZ Rmx</a></p></div>
+        </div>
       </div>
-      <div class="platform-right">
-        <p><a href="https://www.newgrounds.com/audio/listen/1634835">Original Mix</a></p>
-      </div>
+    </aside>
+
+    <div class="panel-box visit-box" title="Visits in the last 30 days">
+      <span class="counter-label">Maandelijkse bezoekers</span>
+      <span class="counter-digits" id="visit-count">------</span>
     </div>
-
-    <div class="track-info">
-      <div class="platform-row">
-      <div class="platform-left">
-        <h5>2. </h5>
-      </div>
-      <div class="platform-right">
-        <p><a href="https://www.newgrounds.com/audio/listen/1637890">HARMONICZ Rmx</a></p>
-      </div>
-    </div>
-
-    </div>
-  </aside>
+  </div>
 
   <!-- right column: video box + social buttons stacked -->
   <div class="right-col">
@@ -118,6 +115,36 @@
     </div>
   </section>
 </div>
+
+<script>
+  const emailLink = document.getElementById("email-link");
+  const getMail = () => "mailto:" + "sinerack" + "@" + "proton.me";
+
+  const revealMail = () => { emailLink.href = getMail(); };
+  emailLink.addEventListener("mouseenter", revealMail, { once: true });
+  emailLink.addEventListener("focus", revealMail, { once: true });
+  emailLink.addEventListener("click", (e) => {
+    if (emailLink.getAttribute("href") === "#") {
+      e.preventDefault();
+      emailLink.href = getMail();
+      window.location.href = emailLink.href;
+    }
+  });
+</script>
+
+<script data-goatcounter="https://sinerack.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+  fetch("https://sinerack.goatcounter.com/counter/TOTAL.json?start=month")
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    .then(data => {
+      const digits = data.count.replace(/\D/g, "").padStart(6, "0");
+      document.getElementById("visit-count").textContent = digits;
+    })
+    .catch(() => {
+      document.getElementById("visit-count").textContent = "------";
+    });
+</script>
 
 </body>
 </html>
