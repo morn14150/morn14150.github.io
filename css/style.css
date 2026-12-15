@@ -327,6 +327,7 @@ select.button option,
 
 .counter-digits {
     padding: 2px 8px;
+    font-family: YuGothic, sans-serif;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
