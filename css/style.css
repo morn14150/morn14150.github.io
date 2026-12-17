@@ -16,6 +16,14 @@
     unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+FF00-FFEF, U+4E00-9FAF, U+3400-4DBF;
 }
 
+@font-face {
+    font-family: "DSEG7";
+    src: url("/fonts/DSEG7Classic-LightItalic.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 html {
     margin-left: calc(100vw - 100%);
     margin-right: 0;
@@ -326,16 +334,28 @@ select.button option,
 }
 
 .counter-digits {
-    padding: 2px 8px;
-    font-family: YuGothic, sans-serif;
+    position: relative;
+    padding: 1px 8px;
+    padding-right: 8px;
+    font-family: "DSEG7", monospace;
     font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    color: #00c1d6;
+    letter-spacing: 2px;   
+    color: #00e5ff;
+    text-shadow: 0 0 6px rgba(0, 193, 214, 0.55);
     background: #0a0020;
     border: 1px solid #6b5cb0;
     border-radius: 4px;
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 6px rgba(0, 193, 214, 0.25);
+}
+
+.counter-digits::before {
+    content: "888";
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    color: rgba(0, 62, 69, 0.412);
+    text-shadow: none;
+    pointer-events: none;
 }
 
 .right-col {
