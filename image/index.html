@@ -31,26 +31,54 @@
 <hr>
 
 <div id="gallery" class="gallery"></div>
-<div id="pagination" class="pagination"></div>
+<!-- <div id="pagination" class="pagination"></div> -->
+
+<div class="gallery-controls">
+  <!-- Section 1: GIFs per page -->
+  <div class="panel-box visit-box per-page-box">
+    <label for="per-page" class="counter-label">GIFs per page</label>
+    <select id="per-page" class="page-select">
+      <option value="3">3</option>
+      <option value="6">6</option>
+      <option value="9" selected>9</option>
+      <option value="12">12</option>
+      <option value="15">15</option>
+      <option value="18">18</option>
+      <option value="21">21</option>
+      <option value="24">24</option>
+    </select>
+  </div>
+
+  <!-- Center: Pagination -->
+  <div id="pagination" class="pagination"></div>
+
+  <!-- Section 2: Total GIFs -->
+  <div class="panel-box visit-box gif-count-box">
+    <span class="counter-label">GIFs in server</span>
+    <span class="counter-digits" id="gif-count">---</span>
+  </div>
+</div>
 
 <script>
-  const PER_PAGE = 9;
   const gallery = document.getElementById("gallery");
   const pagination = document.getElementById("pagination");
   const search = document.getElementById("search");
+  const perPageSelect = document.getElementById("per-page");
+  const gifCount = document.getElementById("gif-count");
 
+  let perPage = Number(perPageSelect.value);
   let allFiles = [];
   let currentPage = 1;
 
   function render() {
     const query = search.value.trim().toLowerCase();
     const filtered = allFiles.filter(f => f.name.toLowerCase().includes(query));
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
 
     if (currentPage > totalPages) currentPage = totalPages;
 
-    const start = (currentPage - 1) * PER_PAGE;
-    const pageItems = filtered.slice(start, start + PER_PAGE);
+    const start = (currentPage - 1) * perPage;
+    const pageItems = filtered.slice(start, start + perPage);
 
     if (pageItems.length === 0) {
       gallery.innerHTML = `<p class="empty-msg">No GIFs found.</p>`;
@@ -71,7 +99,7 @@
 
     let options = "";
     for (let i = 1; i <= totalPages; i++) {
-      options += `<option value="${i}" ${i === currentPage ? "selected" : ""}>${i}`;
+      options += `<option value="${i}" ${i === currentPage ? "selected" : ""}>${i}</option>`;
     }
 
     pagination.innerHTML = `
@@ -98,6 +126,12 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  perPageSelect.addEventListener("change", () => {
+    perPage = Number(perPageSelect.value);
+    currentPage = 1;
+    render();
+  });
+
   search.addEventListener("input", () => {
     currentPage = 1;
     render();
@@ -108,6 +142,7 @@
     .then(files => {
       if (!Array.isArray(files)) return;
       allFiles = files.filter(f => f.type === "file");
+      gifCount.textContent = String(allFiles.length).padStart(3, "0");
       render();
     });
 </script>

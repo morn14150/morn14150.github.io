@@ -38,7 +38,6 @@ a {
     color: #00c1d6;
     text-decoration: none;
     font-weight: normal;
-    transition: color 0.0s ease-in-out;
 }
 
 a:hover {
@@ -251,7 +250,7 @@ select.button option,
 }
 
 /* SQUARE ALBUM COVER */
-.cover-frame {
+.frame {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -263,12 +262,12 @@ select.button option,
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
 }
 
-.cover-frame:hover {
+.frame:hover {
     border-color: #00c1d6;
     box-shadow: 0 0 10px rgba(0, 193, 214, 0.45);
 }
 
-.cover-frame img {
+.frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -282,12 +281,6 @@ select.button option,
 .track-info a {
     display: block;
     line-height: 1;
-}
-
-.track-info small {
-    display: block;
-    margin-top: 4px;
-    color: #aba3d1;
 }
 
 /* YOUTUBE EMBED + SOCIAL DOCK */
@@ -336,7 +329,6 @@ select.button option,
 .counter-digits {
     position: relative;
     padding: 1px 8px;
-    padding-right: 8px;
     font-family: "DSEG7", monospace;
     font-size: 13px;
     letter-spacing: 2px;   
@@ -356,6 +348,10 @@ select.button option,
     color: rgba(0, 62, 69, 0.412);
     text-shadow: none;
     pointer-events: none;
+}
+
+.counter-digits.date-digits::before {
+    content: "88-88-8888";
 }
 
 .right-col {
@@ -382,25 +378,15 @@ select.button option,
     min-width: 0;
 }
 
+.skel {
+      max-width: 25%;
+      height: 25%;
+      display: block;
+}
+
 .headhunterz {
-    display: block;
     width: 200px;
     flex-shrink: 0;
-    border: 2px solid #6b5cb0;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
-}
-
-.headhunterz:hover {
-    border-color: #00c1d6;
-    box-shadow: 0 0 10px rgba(0, 193, 214, 0.45);
-}
-
-.headhunterz img {
-    width: 100%;
-    height: auto;
-    display: block;
 }
 
 /* Mobile: stack latest release over youtube embed */
