@@ -7,7 +7,6 @@
   <link rel="icon" type="image/x-icon" href="/image/icon/favicon.ico">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/colour.css">
-  <link rel="stylesheet" href="/css/skel.css">
 </head>
 <body>
 
@@ -59,7 +58,20 @@
   </div>
 </div>
 
-<img src="/image/gif/skel.gif" class="skel">
+<footer>
+<div class="panel-box visit-box">
+  <span class="counter-label">Website last updated</span>
+  <span class="counter-digits" id="last-updated">---</span>
+</div>
+</footer>
+
+<script>
+  const modified = new Date(document.lastModified);
+  if (!isNaN(modified)) {
+    document.getElementById("last-updated").textContent = 
+    modified.toLocaleDateString("nl-NL", { day: "2-digit", month: "2-digit", year: "numeric"});
+  }
+</script>
 
 </body>
 </html>
