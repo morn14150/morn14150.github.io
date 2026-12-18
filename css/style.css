@@ -9,7 +9,7 @@
 
 @font-face {
     font-family: YuGothic;
-    src: local("Yu Gothic"), local("YuGothic"), url("/fonts/YuGothic-ja.woff2");
+    src: local("Yu Gothic"), local("YuGothic"), url("/fonts/YuGothic-ja-lite.woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -310,7 +310,7 @@ select.button option,
     margin-bottom: 0;
 }
 
-.visit-box {
+.total-release {
     display: flex;
     align-items: center;
     justify-content: space-between;
