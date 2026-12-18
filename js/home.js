@@ -1,5 +1,5 @@
 const currentlyListening = {
-  url: "https://www.youtube.com/watch?v=VUvm3Ev4r5M",
+  url: "https://youtu.be/oEmmd9yeFgw?t=5s",
 };
 
 const listeningLink = document.getElementById("listening-link");
