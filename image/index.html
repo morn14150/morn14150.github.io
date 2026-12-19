@@ -145,7 +145,7 @@
     .then(r => r.json())
     .then(files => {
       if (!Array.isArray(files)) return;
-      allFiles = files.filter(f => f.type === "file");
+      allFiles = files.filter(f => f.type === "file" && /\.(gif|webp|png|jpe?g)$/i.test(f.name));
       gifCount.textContent = String(allFiles.length).padStart(3, "0");
       render();
     });
