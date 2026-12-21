@@ -61,6 +61,10 @@ a:hover {
     margin-bottom: 20px;
 }
 
+.platform-row + h2 {
+    margin-top: 75px;
+}
+
 .platform-left {
     display: flex;
     flex-direction: column;
