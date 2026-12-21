@@ -79,6 +79,9 @@
   const perPageSelect = document.getElementById("per-page");
   const gifCount = document.getElementById("gif-count");
 
+  // Sets 1 GIF per page on mobile, and 9 for desktop
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  perPageSelect.value = isMobile ? "1" : "9";
   let perPage = Number(perPageSelect.value);
   let allFiles = [];
   let currentPage = 1;
@@ -93,8 +96,9 @@
     const start = (currentPage - 1) * perPage;
     const pageItems = filtered.slice(start, start + perPage);
 
+    // No gifs found
     if (pageItems.length === 0) {
-      gallery.innerHTML = `<p class="empty-msg">No GIFs found.</p>`;
+      gallery.innerHTML = `<p class="empty-msg">No GIFs found. Try searching for the words mentioned in the GIFs.</p>`;
     } else {
       gallery.innerHTML = pageItems
         .map(f => `<img src="/image/gif/${encodeURIComponent(f.name)}" alt="${f.name}" title="${f.name}" loading="lazy">`)
