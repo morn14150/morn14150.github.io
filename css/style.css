@@ -24,6 +24,11 @@
     font-display: swap;
 }
 
+@view-transition {
+    navigation: auto;
+    types: slide fade;
+}
+
 html {
     margin-left: calc(100vw - 100%);
     margin-right: 0;
