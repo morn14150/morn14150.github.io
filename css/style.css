@@ -18,7 +18,7 @@
 
 @font-face {
     font-family: "DSEG7";
-    src: url("/fonts/DSEG7Classic-LightItalic.woff2") format("woff2");
+    src: url("/fonts/DSEG7Classic-LightItalic.woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,6 @@
 
 @view-transition {
     navigation: auto;
-    types: slide fade;
 }
 
 html {
@@ -86,19 +85,6 @@ a:hover {
 
 .platform-left small {
     margin-top: 5px;
-}
-
-/* MOBILE LAYOUT */
-@media (max-width: 600px) {
-    .platform-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    .platform-right a {
-        overflow-wrap: break-word;
-    }
 }
 
 /* BUTTON MASTERZ */
@@ -206,13 +192,6 @@ select.button option,
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-}
-
-@media (max-width: 720px) {
-    .header-bar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
 }
 
 /* SOCIAL DOCK */
@@ -330,7 +309,6 @@ select.button option,
 }
 
 .counter-label {
-    font-family: YuGothic, sans-serif;
     font-size: 15px;
     font-weight: bold;
     color: inherit;
@@ -389,9 +367,9 @@ select.button option,
 }
 
 .skel {
-      max-width: 25%;
-      height: 25%;
-      display: block;
+    max-width: 25%;
+    height: auto;
+    display: block;
 }
 
 .headhunterz {
@@ -399,14 +377,31 @@ select.button option,
     flex-shrink: 0;
 }
 
-/* Mobile: stack latest release over youtube embed */
+/* MOBILE */
 @media (max-width: 720px) {
+    .platform-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .track-info .platform-row {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .platform-right {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    /* stack latest release over youtube embed */
     .home-grid {
         grid-template-columns: 1fr;
     }
 
-    .cover-frame {
-        max-width: 240px;
-        margin: 0 auto;
+    .header-bar {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
